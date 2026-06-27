@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Censo de Damnificados – Sismo</title>
     <style>
-        /* ===== ESTILOS xxx ===== */
+        /* ===== ESTILOS ===== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 20px; }
         .form-container { max-width: 950px; width: 100%; background: #fff; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); padding: 30px 35px; border-top: 8px solid #c0392b; }
@@ -108,8 +108,8 @@
                 <div style="font-size:12px; color:#555; font-weight:600;">Emergencia Sísmica – Registro de Familias</div>
             </div>
             <div class="header-right">
-                <strong>VERSIÓN 7.1</strong><br>
-                <span style="font-size:12px;">Con Nº de Apartamento</span>
+                <strong>VERSIÓN 7.2</strong><br>
+                <span style="font-size:12px;">Con Nº de Apartamento y Estado de Vivienda</span>
             </div>
         </div>
 
@@ -229,14 +229,21 @@
                 <div class="leyenda-item"><span class="leyenda-color rojo"></span> <strong>Rojo:</strong> Encamados, embarazadas o parto inminente (prioridad máxima).</div>
             </div>
 
-            <!-- OBSERVACIONES -->
+            <!-- ESTADO DE LA VIVIENDA -->
             <div class="section-title">Estado de la Vivienda</div>
-<div class="form-group">
-    <label for="observaciones">Describa los daños visibles en su apartamento/casa después del sismo <span class="required">*</span></label>
-    <textarea id="observaciones" name="observaciones" rows="4" placeholder="Ej. Grietas en la pared de la sala, techo fracturado, puerta de entrada descuadrada, caída de cerámicas..." required></textarea>
-    <div class="help-text">Máximo 300 caracteres. Sea específico para que podamos evaluar los daños.</div>
-    <div class="contador" id="contadorObservaciones">0 / 300</div>
-</div>
+            <div class="form-group">
+                <label for="observaciones">Describa los daños visibles en su apartamento/casa después del sismo <span class="required">*</span></label>
+                <textarea id="observaciones" name="observaciones" rows="4" placeholder="Ej. Grietas en la pared de la sala, techo fracturado, puerta de entrada descuadrada, caída de cerámicas..." required></textarea>
+                <div class="help-text">Máximo 300 caracteres. Sea específico para que podamos evaluar los daños.</div>
+                <div class="contador" id="contadorObservaciones">0 / 300</div>
+            </div>
+
+            <!-- BOTONES -->
+            <div class="actions">
+                <a href="https://docs.google.com/spreadsheets/d/1N2XoNkqyxYbNan8if58zQtW2Vv3rNenHYMyyw0HLIVc/edit?usp=sharing" target="_blank" class="btn btn-sheet">📊 Ver registros</a>
+                <button type="button" class="btn btn-secondary" id="btnLimpiar">Limpiar</button>
+                <button type="submit" class="btn btn-primary">📋 Guardar censo</button>
+            </div>
         </form>
 
         <div id="responseMessage"></div>
@@ -385,7 +392,7 @@
             formData.forEach((value, key) => { data[key] = value; });
 
             // Validar obligatorios
-            const required = ['nombres', 'apellidos', 'cedula', 'telefono', 'email', 'ubicacion', 'nro_vivienda'];
+            const required = ['nombres', 'apellidos', 'cedula', 'telefono', 'email', 'ubicacion', 'nro_vivienda', 'observaciones'];
             for (let field of required) {
                 if (!data[field] || data[field].trim() === '') {
                     mostrarMensaje(`El campo "${field}" es obligatorio.`, 'error');
@@ -476,7 +483,7 @@
                 return;
             }
 
-            // CONSTRUIR PAYLOAD - ORDEN EXACTO QUE ESPERA EL SCRIPT
+            // CONSTRUIR PAYLOAD
             const payload = {
                 nombres: data.nombres,
                 apellidos: data.apellidos,
@@ -484,8 +491,8 @@
                 fnacimiento: data.fnacimiento || '',
                 telefono: data.telefono,
                 email: data.email,
-                ubicacion: data.ubicacion,        // Código de carga (3 dígitos)
-                direccion: data.direccion || '',   // Dirección completa
+                ubicacion: data.ubicacion,        // Código de carga
+                direccion: data.direccion || '',   // Dirección
                 nro_vivienda: data.nro_vivienda,   // Nº Casa/Apartamento
                 grupos: grupos,
                 observaciones: observaciones,
