@@ -20,11 +20,35 @@
         .form-row .form-group { flex: 1 1 200px; }
         label { display: block; font-weight: 600; font-size: 14px; color: #1e3c1e; margin-bottom: 5px; }
         label .required { color: #c0392b; }
-        input, select, textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #ccc; border-radius: 6px; font-size: 15px; transition: border .3s; background: #fafafa; font-family: inherit; }
-        input:focus, select:focus, textarea:focus { border-color: #c0392b; outline: none; background: #fff; box-shadow: 0 0 0 3px rgba(192,57,43,0.15); }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border .3s;
+            background: #fafafa;
+            font-family: inherit;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #c0392b;
+            outline: none;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(192,57,43,0.15);
+        }
         textarea { resize: vertical; min-height: 60px; }
         .help-text { font-size: 12px; color: #777; margin-top: 4px; }
-        .section-title { font-size: 20px; font-weight: 700; color: #1e3c1e; background: #f0f0f0; padding: 8px 18px; border-radius: 30px; display: inline-block; margin: 10px 0 16px 0; border-left: 6px solid #c0392b; }
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e3c1e;
+            background: #f0f0f0;
+            padding: 8px 18px;
+            border-radius: 30px;
+            display: inline-block;
+            margin: 10px 0 16px 0;
+            border-left: 6px solid #c0392b;
+        }
         .grupos-wrapper { overflow-x: auto; margin: 15px 0; border: 1px solid #ddd; border-radius: 8px; }
         table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 700px; }
         table th { background: #f5f5f5; padding: 8px 4px; text-align: center; font-weight: 600; border-bottom: 2px solid #ccc; white-space: nowrap; }
@@ -59,6 +83,11 @@
         #responseMessage.info { display: block; background: #d1ecf1; color: #0c5460; border-left: 6px solid #17a2b8; }
         .contador { font-size: 13px; color: #777; text-align: right; margin-top: 3px; }
         .contador.limite { color: #c0392b; font-weight: 600; }
+        .campo-codigo {
+            background: #f0f4f0;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
         @media (max-width: 650px) {
             .form-container { padding: 20px; }
             .header { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -79,8 +108,8 @@
                 <div style="font-size:12px; color:#555; font-weight:600;">Emergencia Sísmica – Registro de Familias</div>
             </div>
             <div class="header-right">
-                <strong>VERSIÓN 6.0</strong><br>
-                <span style="font-size:12px;">Listo para censar</span>
+                <strong>VERSIÓN 7.0</strong><br>
+                <span style="font-size:12px;">Con Nº de Apartamento</span>
             </div>
         </div>
 
@@ -90,8 +119,8 @@
         </div>
 
         <div class="aviso">
-            <strong>⚠️ Importante:</strong> Usted está registrando a las personas que están con usted en este momento.
-            Si tiene más de un grupo con diferentes edades o condiciones, agréguelos en la tabla.
+            <strong>📌 Importante:</strong> Indique el <strong>código de carga</strong> de su comunidad y el <strong>número exacto de su apartamento o casa</strong>.
+            Esto nos permite tener un registro preciso de las viviendas afectadas.
         </div>
 
         <form id="registroForm">
@@ -131,13 +160,43 @@
                 </div>
             </div>
 
-            <!-- UBICACIÓN SIMPLIFICADA -->
-            <div class="section-title">Ubicación Actual</div>
-            <p style="font-size:14px; color:#555; margin-bottom:12px;">Indique dónde se encuentra (comuna, sector, punto de referencia).</p>
+            <!-- UBICACIÓN ACTUALIZADA -->
+            <div class="section-title">Ubicación de la Vivienda</div>
+            <p style="font-size:14px; color:#555; margin-bottom:12px;">
+                Complete los datos de su residencia para identificar la vivienda afectada.
+            </p>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="ubicacion">Código de carga (3 dígitos) <span class="required">*</span></label>
+                    <input type="text" id="ubicacion" name="ubicacion" 
+                           placeholder="Ej. 101" 
+                           maxlength="3" 
+                           minlength="3"
+                           pattern="[0-9]{3}"
+                           class="campo-codigo"
+                           title="Ingrese exactamente 3 dígitos (001-999)"
+                           required>
+                    <div class="help-text">Código asignado a su comunidad. Ej: 101 = 5 Héroes Cubanos</div>
+                </div>
+                <div class="form-group">
+                    <label for="nro_vivienda">Nº Casa / Apartamento <span class="required">*</span></label>
+                    <input type="text" id="nro_vivienda" name="nro_vivienda" 
+                           placeholder="Ej. G-8-11" 
+                           maxlength="7"
+                           pattern="[A-Za-z0-9\-]{1,7}"
+                           title="Máximo 7 caracteres (letras, números y guiones)"
+                           required>
+                    <div class="help-text">Identificador de su vivienda. Ej: G-8-11, M-146, B-12</div>
+                </div>
+            </div>
+
             <div class="form-group">
-                <label for="ubicacion">Ubicación (comuna / sector) <span class="required">*</span></label>
-                <input type="text" id="ubicacion" name="ubicacion" placeholder="Ej. Comuna San Agustín, Sector La Hoyada" required>
-                <div class="help-text">Escriba el nombre de la comuna, urbanización, sector o punto de referencia.</div>
+                <label for="direccion">Dirección completa</label>
+                <input type="text" id="direccion" name="direccion" 
+                       placeholder="Ej. Av. Bolívar, Urbanismo 5 Héroes Cubanos, San Agustín"
+                       maxlength="200">
+                <div class="help-text">Dirección general de la residencia (opcional pero recomendado).</div>
             </div>
 
             <!-- GRUPOS FAMILIARES -->
@@ -192,8 +251,7 @@
         // ================================================================
         // CONFIGURACIÓN
         // ================================================================
-        // 👇 AQUÍ DEBES PONER LA URL DE TU APPS SCRIPT (la que copiaste al desplegar)
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwHcwlBJTnR0lnZ8Y1P9bvN_bHHWIkACb4V7pUpRzsH6dhityZ2QCmPt7NBeqgNljViTg/exec';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwHcwlBJTnR0lnZ8Y1P9bvN_bHHWIkACb4V7pUpRzsH6dhityZ2QCmPt7NBeqgNljViTg/exec';  // <-- CAMBIAR
 
         const RANGOS = ['0-5', '6-12', '13-17', '18-59', '60+'];
         let contadorFilas = 0;
@@ -331,13 +389,27 @@
             const data = {};
             formData.forEach((value, key) => { data[key] = value; });
 
-            // Validar obligatorios (incluyendo ubicacion)
-            const required = ['nombres', 'apellidos', 'cedula', 'telefono', 'email', 'ubicacion'];
+            // Validar obligatorios
+            const required = ['nombres', 'apellidos', 'cedula', 'telefono', 'email', 'ubicacion', 'nro_vivienda'];
             for (let field of required) {
                 if (!data[field] || data[field].trim() === '') {
                     mostrarMensaje(`El campo "${field}" es obligatorio.`, 'error');
                     return;
                 }
+            }
+
+            // Validar código de carga (exactamente 3 dígitos)
+            const codigoCarga = data.ubicacion.trim();
+            if (!/^[0-9]{3}$/.test(codigoCarga)) {
+                mostrarMensaje('❌ El código de carga debe tener exactamente 3 dígitos (001-999).', 'error');
+                return;
+            }
+
+            // Validar Nº vivienda (máximo 7 caracteres, solo letras, números y guiones)
+            const nroVivienda = data.nro_vivienda.trim();
+            if (!/^[A-Za-z0-9\-]{1,7}$/.test(nroVivienda)) {
+                mostrarMensaje('❌ El Nº de vivienda solo puede tener letras, números y guiones (máx. 7 caracteres).', 'error');
+                return;
             }
 
             // Limpiar cédula
@@ -417,7 +489,9 @@
                 fnacimiento: data.fnacimiento || '',
                 telefono: data.telefono,
                 email: data.email,
-                ubicacion: data.ubicacion,
+                ubicacion: data.ubicacion,        // Código de carga (3 dígitos)
+                direccion: data.direccion || '',   // Dirección completa
+                nro_vivienda: data.nro_vivienda,   // Nº Casa/Apartamento
                 grupos: grupos,
                 observaciones: observaciones,
                 fecha: new Date().toISOString()
